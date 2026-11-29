@@ -2,8 +2,8 @@ import { AuthFormContainer } from "@/features/auth/components/AuthFormContainer"
 import { GET_ME_QUERY_KEY, useGetMe } from "@/features/auth/hooks/use-get-me";
 import { onboardingSchema } from "@/features/auth/schemas/onboarding.schema";
 import { showToast } from "@/features/toast/lib/toast";
-import { useUpdateUser } from "@/features/users/hooks/use-update-user";
-import { useUploadAvatar } from "@/features/users/hooks/use-upload-avatar";
+import { useUpdateMe } from "@/features/users/hooks/use-update-me";
+import { useUploadMyAvatar } from "@/features/users/hooks/use-upload-my-avatar";
 import {
   updateUserFormVariantsMapping,
   type UpdateUserFormVariants,
@@ -51,11 +51,10 @@ export function UpdateUserForm(props: Props) {
     }
   }, [user]);
 
-  const { mutateAsync: updateUser, isPending: isUpdatingUser } =
-    useUpdateUser();
+  const { mutateAsync: updateMe, isPending: isUpdatingUser } = useUpdateMe();
 
-  const { mutateAsync: uploadAvatar, isPending: isUploadingAvatar } =
-    useUploadAvatar();
+  const { mutateAsync: uploadMyAvatar, isPending: isUploadingAvatar } =
+    useUploadMyAvatar();
 
   const queryClient = useQueryClient();
 
@@ -64,15 +63,13 @@ export function UpdateUserForm(props: Props) {
 
   async function onSubmit(data: z.infer<typeof onboardingSchema>) {
     const [userUpdateResult, avatarUploadResult] = await Promise.allSettled([
-      updateUser({
-        id: user?.id as string,
+      updateMe({
         updateUserInput: {
           name: data.name,
         },
       }),
       files?.[0]
-        ? uploadAvatar({
-            id: user?.id as string,
+        ? uploadMyAvatar({
             file: files[0],
           })
         : Promise.resolve(null),
