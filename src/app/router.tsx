@@ -6,24 +6,29 @@ import RequireOnboarding from "@/app/guards/RequireOnboarding";
 import { HomePage } from "@/features/home/pages/HomePage";
 import { NotFoundPage } from "@/app/pages/NotFoundPage";
 
-export const router = createBrowserRouter([
-  ...authRoutes,
+export const router = createBrowserRouter(
+  [
+    ...authRoutes,
+    {
+      element: <RequireAuth />,
+      children: [
+        {
+          element: <RequireOnboarding />,
+          children: [
+            {
+              element: <AppLayout />,
+              children: [{ index: true, element: <HomePage /> }],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      path: "*",
+      element: <NotFoundPage />,
+    },
+  ],
   {
-    element: <RequireAuth />,
-    children: [
-      {
-        element: <RequireOnboarding />,
-        children: [
-          {
-            element: <AppLayout />,
-            children: [{ index: true, element: <HomePage /> }],
-          },
-        ],
-      },
-    ],
+    basename: "/mood-tracking-app-frontend/",
   },
-  {
-    path: "*",
-    element: <NotFoundPage />,
-  },
-]);
+);
