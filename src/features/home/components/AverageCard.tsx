@@ -120,7 +120,7 @@ export function AverageCard({ ...props }: Props) {
         >
           <div className="flex items-center gap-x-3 xl:gap-x-4">
             {props.type === "mood" ? (
-              <img src={icon} alt={alt} className="h-6 w-6" />
+              <img src={icon as string} alt={alt} className="h-6 w-6" />
             ) : (
               <SleepIcon fill="var(--color-neutral-0" />
             )}
