@@ -40,10 +40,13 @@ export function ProfileDropdown() {
   });
 
   async function onLogout() {
-    await logOut();
-    removeItem(ACCESS_TOKEN_KEY);
-    queryClient.clear();
-    navigate("/auth/login");
+    try {
+      await logOut();
+    } finally {
+      removeItem(ACCESS_TOKEN_KEY);
+      queryClient.clear();
+      navigate("/auth/login", { replace: true });
+    }
   }
 
   return (

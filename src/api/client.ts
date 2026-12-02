@@ -76,7 +76,7 @@ api.interceptors.response.use(
     } catch {
       failedRequests.forEach(({ reject, error }) => reject(error));
       removeItem(ACCESS_TOKEN_KEY);
-      window.location.href = "/auth/login";
+      window.location.href = "/mood-tracking-app-frontend/auth/login";
       return Promise.reject(error);
     } finally {
       failedRequests = [];
