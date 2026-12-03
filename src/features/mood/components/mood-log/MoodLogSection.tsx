@@ -10,7 +10,7 @@ interface Props {
 export function MoodLogSection({ moodEntry }: Props) {
   return (
     <section className="flex flex-col gap-y-5 xl:flex-row xl:gap-x-8">
-      <MoodCard mood={moodEntry.mood} className="xl:max-w-2xl" />
+      <MoodCard mood={moodEntry.mood} className="xl:max-w-2xl xl:flex-1" />
       <div className="flex flex-1 flex-col gap-y-5">
         <SleepCard sleepHours={moodEntry.sleepHours} />
         <ReflectionCard

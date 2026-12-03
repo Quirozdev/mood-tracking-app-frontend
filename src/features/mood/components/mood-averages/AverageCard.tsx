@@ -106,12 +106,12 @@ export function AverageCard({ ...props }: Props) {
   return (
     <article>
       <div className="relative flex flex-col gap-y-3 overflow-hidden">
-        <span className="text-preset-5 text-neutral-900">
+        <p className="text-preset-5 text-neutral-900">
           {props.title} {""}
           <span className="text-preset-7 text-neutral-600">
             Last {props.data.last.days} Check-ins
           </span>
-        </span>
+        </p>
         <div
           className={clsx(
             "rounded-16 flex flex-col gap-3 px-4 py-10 md:px-5",
@@ -124,7 +124,7 @@ export function AverageCard({ ...props }: Props) {
             ) : (
               <SleepIcon fill="var(--color-neutral-0" />
             )}
-            <span
+            <p
               className={clsx(
                 "text-preset-4",
                 props.type === "mood" && "text-neutral-900",
@@ -132,7 +132,7 @@ export function AverageCard({ ...props }: Props) {
               )}
             >
               {alt}
-            </span>
+            </p>
           </div>
           <div className="flex items-center gap-x-2">
             {component}

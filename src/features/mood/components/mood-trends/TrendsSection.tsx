@@ -14,10 +14,9 @@ export function TrendsSection({ moodEntries, className }: Props) {
         className,
       )}
     >
-      <span className="text-preset-3-mobile md:text-preset-3 text-neutral-900">
+      <p className="text-preset-3-mobile md:text-preset-3 text-neutral-900">
         Mood and sleep trends
-      </span>
-
+      </p>
       <MoodTrendsChart moodEntries={moodEntries} />
     </section>
   );

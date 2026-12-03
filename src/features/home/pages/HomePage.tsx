@@ -19,6 +19,8 @@ import type {
 } from "@/features/mood/model/mood.types";
 import { LogMoodOnAnyDay } from "@/features/mood/components/mood-log/LogMoodOnAnyDay";
 import { useGetAveragesByLastCheckIns } from "@/features/mood/hooks/use-get-averages-by-last-check-ins";
+import { AveragesSectionSkeleton } from "@/features/mood/components/mood-averages/AveragesSectionSkeleton";
+import { TrendsSectionSkeleton } from "@/features/mood/components/mood-trends/TrendsSectionSkeleton";
 
 export function HomePage() {
   const [isLogMoodFormVisible, setIsLogMoodFormVisible] =
@@ -35,7 +37,7 @@ export function HomePage() {
   const { data: moodEntries, isLoading: isLoadingMoodEntries } =
     useGetMoodEntries();
 
-  if (isLoadingMoodEntry || isLoadingAverages || isLoadingMoodEntries) {
+  if (isLoadingMoodEntry) {
     return <LoadingFullScreen />;
   }
 
@@ -60,14 +62,23 @@ export function HomePage() {
         </>
       )}
       <div className="flex flex-col gap-8 xl:flex-row">
-        <AveragesSection
-          averages={averages as MoodAverages}
-          className="shrink-0"
-        />
-        <TrendsSection
-          moodEntries={moodEntries as GetMoodEntriesResponse[]}
-          className="flex-1"
-        />
+        {isLoadingAverages ? (
+          <AveragesSectionSkeleton />
+        ) : (
+          <AveragesSection
+            averages={averages as MoodAverages}
+            className="shrink-0"
+          />
+        )}
+
+        {isLoadingMoodEntries ? (
+          <TrendsSectionSkeleton className="flex-1" />
+        ) : (
+          <TrendsSection
+            moodEntries={moodEntries as GetMoodEntriesResponse[]}
+            className="flex-1"
+          />
+        )}
       </div>
       <Overlay
         isVisible={isLogMoodFormVisible}
