@@ -1,5 +1,7 @@
+import { queryClient } from "@/api/query-client";
 import { AuthFormContainer } from "@/features/auth/components/AuthFormContainer";
 import { useSignIn } from "@/features/auth/hooks/use-sign-in";
+import { ACCESS_TOKEN_KEY } from "@/features/auth/model/auth.types";
 import { signInSchema } from "@/features/auth/schemas/sign-in.schema";
 import { showToast } from "@/features/toast/lib/toast";
 import { Input } from "@/shared/components/Input";
@@ -33,8 +35,12 @@ export function SignInPage() {
       password: data.password,
     });
 
-    setItem("accessToken", accessToken);
+    queryClient.clear();
+
+    setItem(ACCESS_TOKEN_KEY, accessToken);
+
     showToast("success", "Logged in successfully");
+
     navigate("/", { replace: true });
   }
 
