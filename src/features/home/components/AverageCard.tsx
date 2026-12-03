@@ -4,10 +4,10 @@ import { getMetadata } from "@/features/mood/lib/mood";
 import type { MoodAverages } from "@/features/mood/model/mood.types";
 import { SLEEP_HOURS_OPTIONS } from "@/features/mood/model/mood.constants";
 import clsx from "clsx";
-import { SameTrendArrow } from "@/assets/icons/SameTrendArrow";
-import { IncreasedTrendArrow } from "@/assets/icons/IncreasedTrendArrow";
-import { DecreasedTrendArrow } from "@/assets/icons/DecreasedTrendArrow";
-import { SleepIcon } from "@/assets/icons/SleepIcon";
+import { SameTrendArrow } from "@/shared/icons/SameTrendArrow";
+import { IncreasedTrendArrow } from "@/shared/icons/IncreasedTrendArrow";
+import { DecreasedTrendArrow } from "@/shared/icons/DecreasedTrendArrow";
+import { SleepIcon } from "@/shared/icons/SleepIcon";
 
 type Props = {
   title: string;
