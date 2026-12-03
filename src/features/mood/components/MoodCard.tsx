@@ -1,10 +1,10 @@
-import { HomeContainer } from "@/features/home/components/HomeContainer";
+import { Container } from "@/shared/components/Container";
 import { MOOD_OPTIONS } from "@/features/mood/model/mood.constants";
 import QuoteIcon from "@/assets/images/icon-quote.svg";
 import type { Mood } from "@/features/mood/model/mood.types";
 import { getMoodQuote } from "@/features/mood/lib/mood";
 
-interface Props extends React.ComponentPropsWithRef<typeof HomeContainer> {
+interface Props extends React.ComponentPropsWithRef<typeof Container> {
   mood: Mood;
 }
 
@@ -16,7 +16,7 @@ export function MoodCard({ mood, className }: Props) {
   const moodQuote = getMoodQuote(mood);
 
   return (
-    <HomeContainer variant="large" className={className}>
+    <Container variant="large" className={className}>
       <div className="flex flex-col items-center gap-y-8 md:items-start md:justify-between">
         <div className="text-center md:text-left">
           <h3 className="text-preset-3 text-neutral-900 opacity-70">
@@ -43,6 +43,6 @@ export function MoodCard({ mood, className }: Props) {
         alt={moodMetadata?.label}
         className="-mb-16 hidden w-full max-w-80 md:block"
       />
-    </HomeContainer>
+    </Container>
   );
 }

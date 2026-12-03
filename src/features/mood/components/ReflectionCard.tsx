@@ -1,16 +1,16 @@
-import { HomeContainer } from "@/features/home/components/HomeContainer";
+import { Container } from "@/shared/components/Container";
 import ReflectionIcon from "@/assets/images/icon-reflection.svg";
 import type React from "react";
 import { FEEL_TAGS } from "@/features/mood/model/mood.constants";
 
-interface Props extends React.ComponentPropsWithRef<typeof HomeContainer> {
+interface Props extends React.ComponentPropsWithRef<typeof Container> {
   journalEntry: string;
   feelings: string[];
 }
 
 export function ReflectionCard({ journalEntry, feelings, className }: Props) {
   return (
-    <HomeContainer variant="small" className={className}>
+    <Container variant="small" className={className}>
       <div className="flex flex-col gap-y-4">
         <div className="flex items-center gap-x-3">
           <img
@@ -36,6 +36,6 @@ export function ReflectionCard({ journalEntry, feelings, className }: Props) {
           ))}
         </div>
       </div>
-    </HomeContainer>
+    </Container>
   );
 }

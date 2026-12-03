@@ -5,7 +5,7 @@ interface Props extends React.ComponentPropsWithRef<"section"> {
   variant?: "small" | "large";
 }
 
-export function HomeContainer({ children, className, ...props }: Props) {
+export function Container({ children, className, ...props }: Props) {
   const variant = props.variant ?? "small";
   return (
     <article

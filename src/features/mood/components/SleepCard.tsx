@@ -1,10 +1,10 @@
-import { HomeContainer } from "@/features/home/components/HomeContainer";
+import { Container } from "@/shared/components/Container";
 import SleepIcon from "@/assets/images/icon-sleep.svg";
 import type { SleepHours } from "@/features/mood/model/mood.types";
 import { SLEEP_HOURS_OPTIONS } from "@/features/mood/model/mood.constants";
 import type React from "react";
 
-interface Props extends React.ComponentPropsWithRef<typeof HomeContainer> {
+interface Props extends React.ComponentPropsWithRef<typeof Container> {
   sleepHours: SleepHours;
 }
 
@@ -14,7 +14,7 @@ export function SleepCard({ sleepHours, className }: Props) {
   );
 
   return (
-    <HomeContainer variant="small" className={className}>
+    <Container variant="small" className={className}>
       <div className="flex flex-col gap-y-4">
         <div className="flex items-center gap-x-3">
           <img src={SleepIcon} alt="Sleep Icon" className="h-5.5 w-5.5" />
@@ -24,6 +24,6 @@ export function SleepCard({ sleepHours, className }: Props) {
           {sleepHoursMetadata?.label}
         </p>
       </div>
-    </HomeContainer>
+    </Container>
   );
 }
