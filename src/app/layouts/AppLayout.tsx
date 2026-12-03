@@ -1,12 +1,13 @@
 import { useGetMe } from "@/features/auth/hooks/use-get-me";
 import { Navigate, Outlet } from "react-router";
 import { AppHeader } from "@/shared/widgets/AppHeader";
+import { FullScreenLoading } from "@/shared/components/FullScreenLoading";
 
 export default function AppLayout() {
   const { data: user, isLoading } = useGetMe();
 
   if (isLoading) {
-    return <div>Loading...!!</div>;
+    return <FullScreenLoading />;
   }
 
   if (!user) {
