@@ -1,4 +1,4 @@
-import { AverageCard } from "@/features/home/components/AverageCard";
+import { AverageCard } from "@/features/mood/components/mood-averages/AverageCard";
 import type { MoodAverages } from "@/features/mood/model/mood.types";
 import clsx from "clsx";
 

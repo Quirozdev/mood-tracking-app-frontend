@@ -1,24 +1,24 @@
 import { Button } from "@/shared/components/Button";
-import { HeroSection } from "@/features/home/widgets/HeroSection";
-import { AveragesSection } from "@/features/home/widgets/AveragesSection";
-import { TrendsSection } from "@/features/home/widgets/TrendsSection";
+import { HeroSection } from "@/features/home/components/HeroSection";
+import { AveragesSection } from "@/features/mood/components/mood-averages/AveragesSection";
+import { TrendsSection } from "@/features/mood/components/mood-trends/TrendsSection";
 import { useState } from "react";
 import { Overlay } from "@/shared/components/Overlay";
-import { LogMoodForm } from "@/features/mood/widgets/LogMoodForm";
+import { LogMoodForm } from "@/features/mood/components/mood-log/LogMoodForm";
 import { useGetMoodEntryByDay } from "@/features/mood/hooks/use-get-mood-entry-by-day";
 import {
   formatDateToIsoStringWithoutTime,
   getCurrentDate,
 } from "@/shared/lib/dates";
-import { MoodLogSection } from "@/features/home/widgets/MoodLogSection";
+import { MoodLogSection } from "@/features/mood/components/mood-log/MoodLogSection";
 import { LoadingFullScreen } from "@/shared/components/LoadingFullScreen";
 import { useGetMoodEntries } from "@/features/mood/hooks/use-get-mood-entries";
 import type {
   GetMoodEntriesResponse,
   MoodAverages,
 } from "@/features/mood/model/mood.types";
+import { LogMoodOnAnyDay } from "@/features/mood/components/mood-log/LogMoodOnAnyDay";
 import { useGetAveragesByLastCheckIns } from "@/features/mood/hooks/use-get-averages-by-last-check-ins";
-import { LogMoodOnAnyDay } from "@/features/mood/widgets/LogMoodOnAnyDay";
 
 export function HomePage() {
   const [isLogMoodFormVisible, setIsLogMoodFormVisible] =

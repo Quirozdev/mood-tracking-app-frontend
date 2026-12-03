@@ -1,5 +1,5 @@
-import { LogDayPickerContainer } from "@/features/mood/widgets/LogDayPickerContainer";
-import { PrefilledLogForm } from "@/features/mood/widgets/PrefilledLogForm";
+import { LogDayPickerContainer } from "@/features/mood/components/mood-log/LogDayPickerContainer";
+import { PrefilledLogForm } from "@/features/mood/components/mood-log/PrefilledLogForm";
 import { Button } from "@/shared/components/Button";
 import { Overlay } from "@/shared/components/Overlay";
 import { useState } from "react";

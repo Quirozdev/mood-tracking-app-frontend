@@ -1,4 +1,4 @@
-import { FeelTagCheckbox } from "@/features/mood/components/FeelTagCheckbox";
+import { FeelTagCheckbox } from "@/features/mood/components/mood-log/FeelTagCheckbox";
 import { FEEL_TAGS } from "@/features/mood/model/mood.constants";
 import type { logMoodSchema } from "@/features/mood/schemas/log-mood.schema";
 import type React from "react";

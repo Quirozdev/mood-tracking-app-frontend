@@ -1,12 +1,12 @@
 import { FormContainer } from "@/shared/widgets/FormContainer";
 import CloseIcon from "@/assets/images/icon-close.svg";
 import { useState } from "react";
-import { MoodFormFirstStep } from "@/features/mood/widgets/MoodFormFirstStep";
+import { MoodFormFirstStep } from "@/features/mood/components/mood-log/MoodFormFirstStep";
 import { Button } from "@/shared/components/Button";
-import { MoodFormSecondStep } from "@/features/mood/widgets/MoodFormSecondStep";
+import { MoodFormSecondStep } from "@/features/mood/components/mood-log/MoodFormSecondStep";
 import { ProgressLine } from "@/features/mood/components/ProgressLine";
-import { MoodFormThirdStep } from "@/features/mood/widgets/MoodFormThirdStep";
-import { MoodFormFourthStep } from "@/features/mood/widgets/MoodFormFourthStep";
+import { MoodFormThirdStep } from "@/features/mood/components/mood-log/MoodFormThirdStep";
+import { MoodFormFourthStep } from "@/features/mood/components/mood-log/MoodFormFourthStep";
 import { FormProvider, useForm } from "react-hook-form";
 import type z from "zod";
 import { logMoodSchema } from "@/features/mood/schemas/log-mood.schema";

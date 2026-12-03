@@ -1,4 +1,4 @@
-import { SelectableMood } from "@/features/mood/components/SelectableMood";
+import { SelectableMood } from "@/features/mood/components/mood-log/SelectableMood";
 import { MOOD_OPTIONS } from "@/features/mood/model/mood.constants";
 import { logMoodSchema } from "@/features/mood/schemas/log-mood.schema";
 import {

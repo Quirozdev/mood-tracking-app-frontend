@@ -1,5 +1,5 @@
 import BgPatternAverages from "@/assets/images/bg-pattern-averages.svg";
-import { EmptyStateAverageCard } from "@/features/home/components/EmptyStateAverageCard";
+import { EmptyStateAverageCard } from "@/features/mood/components/mood-averages/EmptyStateAverageCard";
 import { getMetadata } from "@/features/mood/lib/mood";
 import type { MoodAverages } from "@/features/mood/model/mood.types";
 import { SLEEP_HOURS_OPTIONS } from "@/features/mood/model/mood.constants";

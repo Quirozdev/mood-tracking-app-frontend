@@ -1,7 +1,7 @@
 import type { MoodEntry } from "@/features/mood/model/mood.types";
-import { MoodCard } from "@/features/home/components/MoodCard";
-import { SleepCard } from "@/features/home/components/SleepCard";
-import { ReflectionCard } from "@/features/home/components/ReflectionCard";
+import { MoodCard } from "@/features/mood/components/MoodCard";
+import { SleepCard } from "@/features/mood/components/SleepCard";
+import { ReflectionCard } from "@/features/mood/components/ReflectionCard";
 
 interface Props {
   moodEntry: MoodEntry;

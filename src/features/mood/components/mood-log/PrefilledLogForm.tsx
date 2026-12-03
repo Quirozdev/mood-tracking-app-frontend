@@ -1,5 +1,5 @@
 import { useGetMoodEntryByDay } from "@/features/mood/hooks/use-get-mood-entry-by-day";
-import { LogMoodForm } from "@/features/mood/widgets/LogMoodForm";
+import { LogMoodForm } from "@/features/mood/components/mood-log/LogMoodForm";
 import { Overlay } from "@/shared/components/Overlay";
 import VeryHappyFaceIcon from "@/assets/images/icon-very-happy-color.svg";
 
