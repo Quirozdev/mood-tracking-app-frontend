@@ -78,11 +78,13 @@ export function HomePage() {
           />
         )}
       </div>
+
       <Overlay
         isVisible={isLogMoodFormVisible}
         onVisibilityChange={setIsLogMoodFormVisible}
+        className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
       >
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto flex max-h-[calc(100dvh-2rem)] max-w-xl justify-center">
           <LogMoodForm
             initialValues={todayMoodEntry}
             onClose={() => setIsLogMoodFormVisible(false)}

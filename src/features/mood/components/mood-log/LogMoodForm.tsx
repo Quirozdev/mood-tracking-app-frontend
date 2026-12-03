@@ -87,7 +87,10 @@ export function LogMoodForm({ initialValues, onClose }: Props) {
 
   return (
     <FormProvider {...methods}>
-      <FormContainer onSubmit={handleSubmit(onSubmit)} className="w-full">
+      <FormContainer
+        onSubmit={handleSubmit(onSubmit)}
+        className="max-h-screen w-full overflow-y-auto"
+      >
         <div className="flex flex-col gap-y-6 md:gap-y-8">
           <div className="flex flex-col gap-1">
             <button

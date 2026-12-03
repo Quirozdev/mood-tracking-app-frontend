@@ -24,7 +24,7 @@ export function PrefilledLogForm({
       onVisibilityChange={onVisibilityChange}
       className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
     >
-      <div className="mx-auto flex max-w-xl justify-center">
+      <div className="mx-auto flex max-h-[calc(100dvh-2rem)] max-w-xl justify-center">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center">
             <img

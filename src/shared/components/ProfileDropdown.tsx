@@ -102,8 +102,9 @@ export function ProfileDropdown() {
       <Overlay
         isVisible={isOverlayVisible}
         onVisibilityChange={setIsOverlayVisible}
+        className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
       >
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto">
           <UpdateUserForm
             variant="update"
             onClose={() => {
