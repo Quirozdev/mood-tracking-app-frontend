@@ -7,10 +7,8 @@ export interface LoginInput {
 
 export interface LoginResponse {
   accessToken: string;
-  refreshToken: string;
 }
 
 export interface RefreshTokensResponse {
   accessToken: string;
-  refreshToken: string;
 }
