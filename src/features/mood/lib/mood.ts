@@ -54,5 +54,5 @@ export function getMetadata(mood: Mood): {
 }
 
 export function getMoodOptionData(mood: Mood) {
-  return MOOD_OPTIONS.find((moodOption) => moodOption.value === mood);
+  return MOOD_OPTIONS.find((moodOption) => moodOption.value === mood)!;
 }

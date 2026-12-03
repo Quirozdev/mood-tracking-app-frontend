@@ -13,6 +13,7 @@ import { useLogout } from "@/features/auth/hooks/use-logout";
 import { removeItem } from "@/shared/lib/local-storage";
 import { ACCESS_TOKEN_KEY } from "@/features/auth/model/auth.types";
 import { useNavigate } from "react-router";
+import { LoggingOutOverlay } from "@/features/auth/components/LoggingOutOverlay";
 
 export function ProfileDropdown() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -114,6 +115,7 @@ export function ProfileDropdown() {
           />
         </div>
       </Overlay>
+      <LoggingOutOverlay isLoggingOut={isLoggingOut} />
     </div>
   );
 }
