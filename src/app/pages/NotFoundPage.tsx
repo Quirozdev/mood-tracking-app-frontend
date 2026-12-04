@@ -1,13 +1,15 @@
-import SadFaceIcon from "@/assets/images/icon-sad-color.svg";
+import { getMoodOptionData } from "@/features/mood/lib/mood";
 import { Button } from "@/shared/components/Button";
 import { Link } from "react-router";
 
 export function NotFoundPage() {
+  const { label, icon } = getMoodOptionData("sad");
+
   return (
-    <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center">
+    <div className="bg-light-gradient flex min-h-dvh w-full flex-col items-center justify-center">
       <img
-        src={SadFaceIcon}
-        alt="Sad face"
+        src={icon}
+        alt={label}
         className="max-h-20 max-w-20 animate-bounce"
       />
       <div className="flex flex-col items-center gap-3">
