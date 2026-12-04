@@ -1,8 +1,10 @@
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
+import { useInertBackground } from "@/shared/hooks/use-inert-background";
 import { useKeyDown } from "@/shared/hooks/use-key-press";
+import { useRemoveVerticalScrolling } from "@/shared/hooks/use-remove-vertical-scrolling";
 import { cn } from "@/shared/utils/cn";
 import type React from "react";
-import { useRef } from "react";
+import { useId, useRef } from "react";
 
 interface Props extends React.ComponentPropsWithRef<"div"> {
   isVisible: boolean;
@@ -16,6 +18,18 @@ export function Overlay({
   className,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+
+  const updateOverlayId = useId();
+
+  useRemoveVerticalScrolling({
+    shouldRemove: isVisible,
+    extraClassesForRoot: ["bg-neutral-900/70"],
+  });
+
+  useInertBackground({
+    shouldBeInert: isVisible,
+    excludeElementWithId: updateOverlayId,
+  });
 
   useKeyDown({
     key: "Escape",
@@ -36,8 +50,8 @@ export function Overlay({
 
   return (
     isVisible && (
-      <div>
-        <div className="fixed inset-0 z-10 min-h-screen w-full bg-neutral-900 opacity-70"></div>
+      <div id={updateOverlayId}>
+        <div className="fixed inset-0 z-10 min-h-screen w-full bg-neutral-900/70"></div>
         <div
           ref={ref}
           className={cn(

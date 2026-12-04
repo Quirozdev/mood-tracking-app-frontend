@@ -22,7 +22,9 @@ export default function AppLayout() {
     <div className="bg-light-gradient min-h-screen w-full">
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 xl:py-10">
         <AppHeader />
-        <Outlet />
+        <main>
+          <Outlet />
+        </main>
       </div>
     </div>
   );
