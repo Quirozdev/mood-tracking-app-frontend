@@ -1,6 +1,5 @@
 import { getMoodOptionData } from "@/features/mood/lib/mood";
-import { Button } from "@/shared/components/Button";
-import { Link } from "react-router";
+import { PrimaryLink } from "@/shared/components/PrimaryLink";
 
 export default function RouteErrorPage() {
   const { label, icon } = getMoodOptionData("very_sad");
@@ -16,9 +15,7 @@ export default function RouteErrorPage() {
         <h1 className="text-preset-3-mobile md:text-preset-3 text-center text-neutral-600">
           An unexpected error occurred
         </h1>
-        <Link to="/">
-          <Button>Go to Home</Button>
-        </Link>
+        <PrimaryLink href="/">Go to Home</PrimaryLink>
       </div>
     </div>
   );
