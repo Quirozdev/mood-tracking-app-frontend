@@ -1,17 +1,14 @@
 import { Container } from "@/shared/components/Container";
-import { MOOD_OPTIONS } from "@/features/mood/model/mood.constants";
 import QuoteIcon from "@/assets/images/icon-quote.svg";
 import type { Mood } from "@/features/mood/model/mood.types";
-import { getMoodQuote } from "@/features/mood/lib/mood";
+import { getMoodOptionData, getMoodQuote } from "@/features/mood/lib/mood";
 
 interface Props extends React.ComponentPropsWithRef<typeof Container> {
   mood: Mood;
 }
 
 export function MoodCard({ mood, className }: Props) {
-  const moodMetadata = MOOD_OPTIONS.find(
-    (moodOption) => moodOption.value === mood,
-  );
+  const moodMetadata = getMoodOptionData(mood);
 
   const moodQuote = getMoodQuote(mood);
 

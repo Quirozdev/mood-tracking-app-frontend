@@ -1,8 +1,8 @@
 import {
-  FEEL_TAGS,
-  MOOD_OPTIONS,
-  SLEEP_HOURS_OPTIONS,
-} from "@/features/mood/model/mood.constants";
+  getFeelTagOptionData,
+  getMoodOptionData,
+  getSleepHoursOptionData,
+} from "@/features/mood/lib/mood";
 import type { GetMoodEntriesResponse } from "@/features/mood/model/mood.types";
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
 import { useKeyDown } from "@/shared/hooks/use-key-press";
@@ -34,15 +34,11 @@ export function MoodPopOver({
   const [verticalPositioning, setVerticalPositioning] = useState<
     "top" | "bottom"
   >("top");
-  const { icon, label: moodLabel } = MOOD_OPTIONS.find(
-    (moodOption) => moodOption.value === moodEntry.mood,
-  )!;
+  const { icon, label: moodLabel } = getMoodOptionData(moodEntry.mood);
 
-  const { label: sleepHoursLabel } = SLEEP_HOURS_OPTIONS.find(
-    (sleepHoursOption) => {
-      return sleepHoursOption.value === moodEntry.sleepHours;
-    },
-  )!;
+  const { label: sleepHoursLabel } = getSleepHoursOptionData(
+    moodEntry.sleepHours,
+  );
 
   useEffect(() => {
     if (!isPopOverVisible) return;
@@ -119,10 +115,7 @@ export function MoodPopOver({
         <p className="text-preset-8 text-neutral-600">Tags</p>
         <p className="text-preset-7 text-neutral-900">
           {moodEntry.feelings
-            .map(
-              (feeling) =>
-                FEEL_TAGS.find((feelTag) => feelTag.value === feeling)!.label,
-            )
+            .map((feeling) => getFeelTagOptionData(feeling).label)
             .join(", ")}
         </p>
       </div>

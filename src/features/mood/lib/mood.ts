@@ -1,8 +1,10 @@
 import {
+  FEEL_TAGS,
   MOOD_OPTIONS,
   MOOD_QUOTES,
+  SLEEP_HOURS_OPTIONS,
 } from "@/features/mood/model/mood.constants";
-import type { Mood } from "@/features/mood/model/mood.types";
+import type { Mood, SleepHours } from "@/features/mood/model/mood.types";
 import VerySadFaceWhiteIcon from "@/assets/images/icon-very-sad-white.svg";
 import SadFaceWhiteIcon from "@/assets/images/icon-sad-white.svg";
 import NeutralFaceWhiteIcon from "@/assets/images/icon-neutral-white.svg";
@@ -55,4 +57,14 @@ export function getMetadata(mood: Mood): {
 
 export function getMoodOptionData(mood: Mood) {
   return MOOD_OPTIONS.find((moodOption) => moodOption.value === mood)!;
+}
+
+export function getSleepHoursOptionData(sleepHours: SleepHours) {
+  return SLEEP_HOURS_OPTIONS.find(
+    (sleepHoursOptions) => sleepHoursOptions.value === sleepHours,
+  )!;
+}
+
+export function getFeelTagOptionData(feeling: string) {
+  return FEEL_TAGS.find((feelTag) => feelTag.value === feeling)!;
 }

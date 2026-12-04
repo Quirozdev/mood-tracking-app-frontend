@@ -1,8 +1,7 @@
 import BgPatternAverages from "@/assets/images/bg-pattern-averages.svg";
 import { EmptyStateAverageCard } from "@/features/mood/components/mood-averages/EmptyStateAverageCard";
-import { getMetadata } from "@/features/mood/lib/mood";
+import { getMetadata, getSleepHoursOptionData } from "@/features/mood/lib/mood";
 import type { MoodAverages } from "@/features/mood/model/mood.types";
-import { SLEEP_HOURS_OPTIONS } from "@/features/mood/model/mood.constants";
 import clsx from "clsx";
 import { SameTrendArrow } from "@/shared/icons/SameTrendArrow";
 import { IncreasedTrendArrow } from "@/shared/icons/IncreasedTrendArrow";
@@ -93,10 +92,7 @@ export function AverageCard({ ...props }: Props) {
 
       case "sleepHours":
         return {
-          alt: SLEEP_HOURS_OPTIONS.find(
-            (sleepHoursOption) =>
-              sleepHoursOption.value === props.data.last.value,
-          )?.label as string,
+          alt: getSleepHoursOptionData(props.data.last.value).label,
           colorClass: "bg-blue-600",
           icon: null,
         };

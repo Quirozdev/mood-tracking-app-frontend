@@ -1,7 +1,7 @@
 import { Container } from "@/shared/components/Container";
 import ReflectionIcon from "@/assets/images/icon-reflection.svg";
 import type React from "react";
-import { FEEL_TAGS } from "@/features/mood/model/mood.constants";
+import { getFeelTagOptionData } from "@/features/mood/lib/mood";
 
 interface Props extends React.ComponentPropsWithRef<typeof Container> {
   journalEntry: string;
@@ -31,7 +31,7 @@ export function ReflectionCard({ journalEntry, feelings, className }: Props) {
               key={feeling}
               className="text-preset-6-italic text-neutral-600 italic"
             >
-              #{FEEL_TAGS.find((feelTag) => feelTag.value === feeling)?.label}
+              #{getFeelTagOptionData(feeling).label}
             </p>
           ))}
         </div>

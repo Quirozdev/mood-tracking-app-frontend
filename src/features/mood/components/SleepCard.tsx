@@ -1,17 +1,15 @@
 import { Container } from "@/shared/components/Container";
 import SleepIcon from "@/assets/images/icon-sleep.svg";
 import type { SleepHours } from "@/features/mood/model/mood.types";
-import { SLEEP_HOURS_OPTIONS } from "@/features/mood/model/mood.constants";
 import type React from "react";
+import { getSleepHoursOptionData } from "@/features/mood/lib/mood";
 
 interface Props extends React.ComponentPropsWithRef<typeof Container> {
   sleepHours: SleepHours;
 }
 
 export function SleepCard({ sleepHours, className }: Props) {
-  const sleepHoursMetadata = SLEEP_HOURS_OPTIONS.find(
-    (sleepHoursOptions) => sleepHoursOptions.value === sleepHours,
-  );
+  const sleepHoursMetadata = getSleepHoursOptionData(sleepHours);
 
   return (
     <Container variant="small" className={className}>
