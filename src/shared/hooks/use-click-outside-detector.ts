@@ -22,5 +22,5 @@ export function useClickOutsideDetector({ ref, onClickOutside }: Props) {
     return () => {
       document.removeEventListener("pointerdown", handleOutsideClick);
     };
-  }, []);
+  }, [ref, onClickOutside]);
 }
