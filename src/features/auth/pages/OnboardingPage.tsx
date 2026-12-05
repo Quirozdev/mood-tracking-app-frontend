@@ -1,4 +1,4 @@
-import { UpdateUserForm } from "@/features/users/widgets/UpdateUserForm";
+import { UpdateUserForm } from "@/features/users/components/UpdateUserForm";
 import { useNavigate } from "react-router";
 
 export function OnboardingPage() {

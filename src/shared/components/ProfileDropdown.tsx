@@ -8,7 +8,7 @@ import clsx from "clsx";
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
 import { useKeyDown } from "@/shared/hooks/use-key-down";
 import { Overlay } from "@/shared/components/Overlay";
-import { UpdateUserForm } from "@/features/users/widgets/UpdateUserForm";
+import { UpdateUserForm } from "@/features/users/components/UpdateUserForm";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { removeItem } from "@/shared/lib/local-storage";
 import { ACCESS_TOKEN_KEY } from "@/features/auth/model/auth.types";

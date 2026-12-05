@@ -1,7 +1,7 @@
 import { Button } from "@/shared/components/Button";
 import { Link } from "react-router";
 import CloseIcon from "@/assets/images/icon-close.svg";
-import { FormContainer } from "@/shared/widgets/FormContainer";
+import { FormContainer } from "@/shared/components/FormContainer";
 
 interface Props extends React.ComponentPropsWithRef<"form"> {
   title: string;

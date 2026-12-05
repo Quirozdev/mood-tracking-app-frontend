@@ -1,4 +1,4 @@
-import { FormContainer } from "@/shared/widgets/FormContainer";
+import { FormContainer } from "@/shared/components/FormContainer";
 import CloseIcon from "@/assets/images/icon-close.svg";
 import { useState } from "react";
 import { MoodFormFirstStep } from "@/features/mood/components/mood-log/MoodFormFirstStep";
