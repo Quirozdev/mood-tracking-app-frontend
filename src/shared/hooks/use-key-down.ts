@@ -2,14 +2,14 @@ import { useEffect } from "react";
 
 interface Props {
   key: string;
-  onKeyDown: () => void;
+  onKeyDown: (e: KeyboardEvent) => void;
 }
 
 export function useKeyDown({ key, onKeyDown }: Props) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === key) {
-        onKeyDown();
+        onKeyDown(e);
       }
     };
 
@@ -18,5 +18,5 @@ export function useKeyDown({ key, onKeyDown }: Props) {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [key, onKeyDown]);
 }

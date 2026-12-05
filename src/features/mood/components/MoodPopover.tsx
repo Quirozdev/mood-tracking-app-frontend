@@ -5,7 +5,7 @@ import {
 } from "@/features/mood/lib/mood";
 import type { GetMoodEntriesResponse } from "@/features/mood/model/mood.types";
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
-import { useKeyDown } from "@/shared/hooks/use-key-press";
+import { useKeyDown } from "@/shared/hooks/use-key-down";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 

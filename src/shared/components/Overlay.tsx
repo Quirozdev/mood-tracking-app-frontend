@@ -1,6 +1,6 @@
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
 import { useInertBackground } from "@/shared/hooks/use-inert-background";
-import { useKeyDown } from "@/shared/hooks/use-key-press";
+import { useKeyDown } from "@/shared/hooks/use-key-down";
 import { useRemoveVerticalScrolling } from "@/shared/hooks/use-remove-vertical-scrolling";
 import { cn } from "@/shared/utils/cn";
 import type React from "react";

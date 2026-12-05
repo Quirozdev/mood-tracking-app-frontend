@@ -6,7 +6,7 @@ import LogoutIcon from "@/assets/images/icon-logout.svg";
 import { useRef, useState } from "react";
 import clsx from "clsx";
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
-import { useKeyDown } from "@/shared/hooks/use-key-press";
+import { useKeyDown } from "@/shared/hooks/use-key-down";
 import { Overlay } from "@/shared/components/Overlay";
 import { UpdateUserForm } from "@/features/users/widgets/UpdateUserForm";
 import { useLogout } from "@/features/auth/hooks/use-logout";
