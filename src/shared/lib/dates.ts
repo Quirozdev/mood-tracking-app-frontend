@@ -60,10 +60,10 @@ export function getMonthNameFromDateString(date: string) {
 
 export function getDayFromDateString(date: string) {
   const { day } = extractDateComponentsFromIsoStringDateWithoutTime(date);
-  return day < 10 ? `0${day}` : day;
+  return day < 10 ? `0${day}` : `${day}`;
 }
 
-export function getPreviousDaysInIsoStringFromNow(
+export function getPreviousDatesInIsoString(
   startingDate: string,
   previous: number,
 ) {
@@ -79,10 +79,7 @@ export function getPreviousDaysInIsoStringFromNow(
   return previousDates;
 }
 
-export function getNextDaysInIsoStringFromNow(
-  startingDate: string,
-  next: number,
-) {
+export function getNextDatesInIsoString(startingDate: string, next: number) {
   const { year, month, day } =
     extractDateComponentsFromIsoStringDateWithoutTime(startingDate);
   const convertedDate = new Date(year, month, day);

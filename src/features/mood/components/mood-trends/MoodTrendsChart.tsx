@@ -4,8 +4,8 @@ import { TrendYAxisElement } from "@/features/mood/components/mood-trends/TrendY
 import type { GetMoodEntriesResponse } from "@/features/mood/model/mood.types";
 import {
   formatDateToIsoStringWithoutTime,
-  getNextDaysInIsoStringFromNow,
-  getPreviousDaysInIsoStringFromNow,
+  getNextDatesInIsoString,
+  getPreviousDatesInIsoString,
   subtractDaysFromDate,
 } from "@/shared/lib/dates";
 import { useEffect, useRef, useState } from "react";
@@ -38,12 +38,12 @@ export function MoodTrendsChart({
         ? moodEntries[moodEntries.length - 1].day
         : formatDateToIsoStringWithoutTime(subtractDaysFromDate(new Date(), 1));
 
-    const previousDays = getPreviousDaysInIsoStringFromNow(
+    const previousDays = getPreviousDatesInIsoString(
       previousDay,
       minimumBarsToShowBeforePreviousDay,
     ).reverse();
 
-    const nextDays = getNextDaysInIsoStringFromNow(
+    const nextDays = getNextDatesInIsoString(
       nextDay,
       minimumBarsToShowBeforeAfterLastDay - moodEntries.length,
     );
