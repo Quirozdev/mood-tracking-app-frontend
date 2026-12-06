@@ -49,7 +49,7 @@ export function UpdateUserForm(props: Props) {
         name: user.name ?? "",
       });
     }
-  }, [user]);
+  }, [user, getValues, reset]);
 
   const { mutateAsync: updateMe, isPending: isUpdatingUser } = useUpdateMe();
 
@@ -62,13 +62,15 @@ export function UpdateUserForm(props: Props) {
   const src = files && files.length > 0 ? URL.createObjectURL(files[0]) : null;
 
   async function onSubmit(data: z.infer<typeof onboardingSchema>) {
+    const hasAvatarToUpload = !!files?.[0];
+
     const [userUpdateResult, avatarUploadResult] = await Promise.allSettled([
       updateMe({
         updateUserInput: {
           name: data.name,
         },
       }),
-      files?.[0]
+      hasAvatarToUpload
         ? uploadMyAvatar({
             file: files[0],
           })
@@ -78,17 +80,30 @@ export function UpdateUserForm(props: Props) {
     let newName = user?.name || null;
     let newAvatarUrl = user?.avatarUrl || null;
 
-    if (userUpdateResult.status === "fulfilled") {
+    const nameUpdated = userUpdateResult.status === "fulfilled";
+
+    const avatarUpdated =
+      hasAvatarToUpload &&
+      avatarUploadResult.status === "fulfilled" &&
+      avatarUploadResult.value !== null;
+
+    if (nameUpdated) {
       showToast("success", "Name updated successfully!");
-      newName = userUpdateResult.value?.name;
+      newName = userUpdateResult.value?.name ?? data.name;
+    } else {
+      showToast("error", "Name couldn't be updated");
     }
 
-    if (
-      avatarUploadResult.status === "fulfilled" &&
-      avatarUploadResult.value !== null
-    ) {
-      showToast("success", "Avatar updated successfully!");
-      newAvatarUrl = avatarUploadResult.value.avatarUrl;
+    if (hasAvatarToUpload) {
+      if (
+        avatarUploadResult.status === "fulfilled" &&
+        avatarUploadResult.value !== null
+      ) {
+        showToast("success", "Avatar updated successfully!");
+        newAvatarUrl = avatarUploadResult.value.avatarUrl;
+      } else {
+        showToast("error", "Avatar couldn't be updated");
+      }
     }
 
     queryClient.setQueryData<User>([GET_ME_QUERY_KEY], (currentUser) => {
@@ -101,7 +116,7 @@ export function UpdateUserForm(props: Props) {
       };
     });
 
-    if (props.onUpdatedUser) {
+    if (props.onUpdatedUser && (nameUpdated || avatarUpdated)) {
       props.onUpdatedUser(!!newName, !!newAvatarUrl);
     }
   }
