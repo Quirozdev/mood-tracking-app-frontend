@@ -10,7 +10,7 @@ import {
 } from "@/shared/lib/dates";
 import { useEffect, useRef, useState } from "react";
 
-interface Props {
+export interface MoodTrendsChartProps {
   moodEntries: GetMoodEntriesResponse[];
   minimumBarsToShowBeforePreviousDay?: number;
   minimumBarsToShowBeforeAfterLastDay?: number;
@@ -20,7 +20,7 @@ export function MoodTrendsChart({
   moodEntries,
   minimumBarsToShowBeforePreviousDay = 0,
   minimumBarsToShowBeforeAfterLastDay = 16,
-}: Props) {
+}: MoodTrendsChartProps) {
   const yFirstAxisElementRef = useRef<HTMLDivElement>(null);
   const ySecondAxisElementRef = useRef<HTMLDivElement>(null);
 
