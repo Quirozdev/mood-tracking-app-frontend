@@ -41,6 +41,8 @@ export function HighlightedMoodDay(
         {...other}
         outsideCurrentMonth={outsideCurrentMonth}
         day={day}
+        data-testid="mood-calendar-day"
+        data-date={day.format("YYYY-MM-DD")}
       />
     </Badge>
   );
