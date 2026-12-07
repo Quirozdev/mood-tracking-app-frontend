@@ -82,7 +82,7 @@ export function ProfileDropdown() {
               setIsOverlayVisible(true);
             }}
           >
-            <img src={SettingsIcon} alt="Settings icon" />
+            <img src={SettingsIcon} alt="" />
             <span className="text-preset-7 text-neutral-900">Settings</span>
           </button>
           <button
@@ -92,7 +92,7 @@ export function ProfileDropdown() {
             }}
             disabled={isLoggingOut}
           >
-            <img src={LogoutIcon} alt="Settings icon" />
+            <img src={LogoutIcon} alt="" />
             <span className="text-preset-7 text-neutral-900">
               {isLoggingOut ? "Logging out..." : "Logout"}
             </span>
