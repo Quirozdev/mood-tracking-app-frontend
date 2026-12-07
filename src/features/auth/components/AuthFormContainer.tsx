@@ -46,6 +46,7 @@ export function AuthFormContainer({
       <div className="flex flex-col gap-5">
         <Button
           type="submit"
+          aria-label={button.text}
           disabled={button.isLoading}
           isLoading={button.isLoading}
         >
