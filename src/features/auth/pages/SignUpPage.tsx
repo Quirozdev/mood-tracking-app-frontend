@@ -42,9 +42,10 @@ export function SignUpPage() {
           setError("email", {
             message: "Email already taken",
           });
+          return;
         }
-        return;
       }
+      showToast("error", "Something went wrong, please try again");
     }
   }
 
