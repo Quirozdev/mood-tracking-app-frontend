@@ -9,7 +9,7 @@ import { useKeyDown } from "@/shared/hooks/use-key-down";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
-interface Props {
+export interface MoodPopOverProps {
   moodEntry: GetMoodEntriesResponse;
   isPopOverVisible: boolean;
   position: {
@@ -26,7 +26,7 @@ export function MoodPopOver({
   isPopOverVisible,
   position,
   onChangeVisibility,
-}: Props) {
+}: MoodPopOverProps) {
   const [height, setHeight] = useState<number>(0);
   const ref = useRef<HTMLDivElement>(null);
 

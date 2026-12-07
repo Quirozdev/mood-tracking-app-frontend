@@ -3,6 +3,7 @@ import {
   type MoodTrendsChartProps,
 } from "@/features/mood/components/mood-trends/MoodTrendsChart";
 import type { GetMoodEntriesResponse } from "@/features/mood/model/mood.types";
+import { createMoodEntryFixture } from "@/features/mood/test/fixtures/mood-entry.fixture";
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -40,20 +41,6 @@ vi.mock("@/features/mood/components/mood-trends/TrendYAxisElement", () => ({
     <div data-testid="y-axis-element">{text}</div>
   ),
 }));
-
-function createMoodEntry(
-  overrides: Partial<GetMoodEntriesResponse> = {},
-): GetMoodEntriesResponse {
-  return {
-    id: "entry-1",
-    day: "2026-01-10",
-    mood: "happy",
-    feelings: ["calm"],
-    journalEntry: "Had a good day!",
-    sleepHours: "7-8_hours",
-    ...overrides,
-  };
-}
 
 function renderChart(
   moodEntries: MoodTrendsChartProps["moodEntries"] = [],
@@ -105,15 +92,15 @@ describe("MoodTrendsChart", () => {
 
     it("renders all provided mood entries", () => {
       const moodEntries = [
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-1",
           day: "2026-01-10",
         }),
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-2",
           day: "2026-01-11",
         }),
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-3",
           day: "2026-01-12",
         }),
@@ -157,7 +144,7 @@ describe("MoodTrendsChart", () => {
   describe("previous dates", () => {
     it("renders the requested number of dates before the first mood entry", () => {
       const moodEntries = [
-        createMoodEntry({ id: "entry-1", day: "2026-01-10" }),
+        createMoodEntryFixture({ id: "entry-1", day: "2026-01-10" }),
       ];
 
       const { container } = renderChart(moodEntries, 2, 1);
@@ -171,7 +158,7 @@ describe("MoodTrendsChart", () => {
 
     it("does not generate previous dates when the minimum is zero", () => {
       const moodEntries = [
-        createMoodEntry({
+        createMoodEntryFixture({
           day: "2026-01-10",
         }),
       ];
@@ -187,11 +174,11 @@ describe("MoodTrendsChart", () => {
   describe("next dates", () => {
     it("generates additional dates to reach the configured number of bars", () => {
       const moodEntries = [
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-1",
           day: "2026-01-10",
         }),
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-2",
           day: "2026-01-11",
         }),
@@ -210,11 +197,11 @@ describe("MoodTrendsChart", () => {
 
     it("does not generate additional dates when the configured number of bars is already reached", () => {
       const moodEntries = [
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-1",
           day: "2026-01-10",
         }),
-        createMoodEntry({
+        createMoodEntryFixture({
           id: "entry-2",
           day: "2026-01-11",
         }),
