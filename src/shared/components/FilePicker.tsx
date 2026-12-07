@@ -15,45 +15,44 @@ export function FilePicker({ onFilesChange, maxFileSize, ...props }: Props) {
   function onChange(e: ChangeEvent<HTMLInputElement>) {
     setFileErrorMessage(null);
     const files = e.target.files;
-    if (files) {
-      const file = files[0];
-      if (props.accept && !isValidMimetype(props.accept, file.type)) {
-        setFileErrorMessage(
-          "Unsupported file type. Please upload a PNG or JPEG",
-        );
-        resetInput();
-        return;
-      }
-      if (file.size > maxFileSize) {
-        setFileErrorMessage(
-          `Please upload a file with a max size of ${maxFileSize / 1024}KB`,
-        );
-        resetInput();
-        return;
-      }
-      onFilesChange(files);
-    }
 
-    function resetInput() {
-      onFilesChange(null);
-      if (inputFileRef.current) {
-        inputFileRef.current.value = "";
-      }
-    }
+    if (!files?.length) return;
 
-    function isValidMimetype(mimeTypes: string, fileType: string) {
-      const types = mimeTypes.split(",");
-      for (let i = 0; i < types.length; i++) {
-        const isWildCard = types[i].includes("*");
-        if (isWildCard && fileType.includes(types[i].split("/")[0])) {
-          return true;
-        }
-        if (types[i].includes(fileType)) {
-          return true;
-        }
-      }
-      return false;
+    const file = files[0];
+    if (props.accept && !isValidMimetype(props.accept, file.type)) {
+      setFileErrorMessage("Unsupported file type. Please upload a PNG or JPEG");
+      resetInput();
+      return;
     }
+    if (file.size > maxFileSize) {
+      setFileErrorMessage(
+        `Please upload a file with a max size of ${maxFileSize / 1024}KB`,
+      );
+      resetInput();
+      return;
+    }
+    onFilesChange(files);
+  }
+
+  function resetInput() {
+    onFilesChange(null);
+    if (inputFileRef.current) {
+      inputFileRef.current.value = "";
+    }
+  }
+
+  function isValidMimetype(mimeTypes: string, fileType: string) {
+    const types = mimeTypes.split(",");
+    for (let i = 0; i < types.length; i++) {
+      const isWildCard = types[i].includes("*");
+      if (isWildCard && fileType.includes(types[i].split("/")[0])) {
+        return true;
+      }
+      if (types[i].includes(fileType)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   return (

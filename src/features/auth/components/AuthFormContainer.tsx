@@ -1,7 +1,7 @@
 import { Button } from "@/shared/components/Button";
 import { Link } from "react-router";
 import CloseIcon from "@/assets/images/icon-close.svg";
-import { FormContainer } from "@/shared/widgets/FormContainer";
+import { FormContainer } from "@/shared/components/FormContainer";
 
 interface Props extends React.ComponentPropsWithRef<"form"> {
   title: string;
@@ -46,6 +46,7 @@ export function AuthFormContainer({
       <div className="flex flex-col gap-5">
         <Button
           type="submit"
+          aria-label={button.text}
           disabled={button.isLoading}
           isLoading={button.isLoading}
         >

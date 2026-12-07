@@ -6,9 +6,9 @@ import LogoutIcon from "@/assets/images/icon-logout.svg";
 import { useRef, useState } from "react";
 import clsx from "clsx";
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
-import { useKeyDown } from "@/shared/hooks/use-key-press";
+import { useKeyDown } from "@/shared/hooks/use-key-down";
 import { Overlay } from "@/shared/components/Overlay";
-import { UpdateUserForm } from "@/features/users/widgets/UpdateUserForm";
+import { UpdateUserForm } from "@/features/users/components/UpdateUserForm";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { removeItem } from "@/shared/lib/local-storage";
 import { ACCESS_TOKEN_KEY } from "@/features/auth/model/auth.types";
@@ -82,7 +82,7 @@ export function ProfileDropdown() {
               setIsOverlayVisible(true);
             }}
           >
-            <img src={SettingsIcon} alt="Settings icon" />
+            <img src={SettingsIcon} alt="" />
             <span className="text-preset-7 text-neutral-900">Settings</span>
           </button>
           <button
@@ -92,7 +92,7 @@ export function ProfileDropdown() {
             }}
             disabled={isLoggingOut}
           >
-            <img src={LogoutIcon} alt="Settings icon" />
+            <img src={LogoutIcon} alt="" />
             <span className="text-preset-7 text-neutral-900">
               {isLoggingOut ? "Logging out..." : "Logout"}
             </span>

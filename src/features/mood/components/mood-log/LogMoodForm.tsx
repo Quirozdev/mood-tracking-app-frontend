@@ -1,4 +1,4 @@
-import { FormContainer } from "@/shared/widgets/FormContainer";
+import { FormContainer } from "@/shared/components/FormContainer";
 import CloseIcon from "@/assets/images/icon-close.svg";
 import { useState } from "react";
 import { MoodFormFirstStep } from "@/features/mood/components/mood-log/MoodFormFirstStep";
@@ -65,24 +65,31 @@ export function LogMoodForm({ initialValues, onClose }: Props) {
   const currentStepError = errors[stepsMapping[step]]?.message;
 
   async function onSubmit(data: z.infer<typeof logMoodSchema>) {
-    await logMood({
-      day: data.day,
-      logMoodInput: {
-        mood: data.mood,
-        feelings: data.feelings,
-        journalEntry: data.journalEntry,
-        sleepHours: data.sleepHours,
-      },
-    });
+    try {
+      await logMood({
+        day: data.day,
+        logMoodInput: {
+          mood: data.mood,
+          feelings: data.feelings,
+          journalEntry: data.journalEntry,
+          sleepHours: data.sleepHours,
+        },
+      });
 
-    showToast("success", "Mood logged!");
-    queryClient.invalidateQueries({
-      queryKey: ["mood-entries", data.day],
-    });
-    queryClient.invalidateQueries({
-      queryKey: ["mood-entries"],
-    });
-    onClose();
+      showToast("success", "Mood logged!");
+
+      queryClient.invalidateQueries({
+        queryKey: ["mood-entries", data.day],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["mood-entries"],
+      });
+
+      onClose();
+    } catch {
+      showToast("error", "Unable to log your mood. Please try again.");
+    }
   }
 
   return (

@@ -22,7 +22,7 @@ export function TrendXAxisElement({ moodEntry, heightPerYValue }: Props) {
     right: 0,
     bottom: 0,
   });
-  const barRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLButtonElement>(null);
 
   const { icon, alt, colorClass } = getMetadata(moodEntry.mood);
   const monthName = getMonthNameFromDateString(moodEntry.day);
@@ -66,10 +66,13 @@ export function TrendXAxisElement({ moodEntry, heightPerYValue }: Props) {
           minHeight: `${height}px`,
         }}
       >
-        <div
+        <button
+          type="button"
           ref={barRef}
+          aria-label={`View mood details for ${monthName} ${day}`}
+          aria-haspopup="dialog"
           className={clsx(
-            "animate-height-grow w-10 origin-bottom cursor-pointer rounded-full",
+            "animate-height-grow flex w-10 origin-bottom cursor-pointer items-start rounded-full",
             colorClass,
           )}
           style={{
@@ -93,7 +96,7 @@ export function TrendXAxisElement({ moodEntry, heightPerYValue }: Props) {
             />,
             document.body,
           )}
-        </div>
+        </button>
         <span className="text-preset-9 text-neutral-900">{monthName}</span>
         <span className="text-preset-8 text-neutral-900">{day}</span>
       </div>

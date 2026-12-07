@@ -5,17 +5,17 @@ export const signUpSchema = z.object({
   password: z
     .string()
     .min(8, { error: "At least 8 characters" })
-    .max(255, { error: "255 characters maximum" })
-    .refine((val) => /[A-Z]/.test(val), {
+    .max(55, { error: "55 characters maximum" })
+    .regex(/[A-Z]/, {
       error: "At least one uppercase letter",
     })
-    .refine((val) => /[a-z]/.test(val), {
+    .regex(/[a-z]/, {
       error: "At least one lowercase letter",
     })
-    .refine((val) => /[0-9]/.test(val), {
+    .regex(/[0-9]/, {
       error: "At least one digit",
     })
-    .refine((val) => /[.!@#$%^&*]/.test(val), {
+    .regex(/[-#!$@£%^&*()_+|~=`{}[\]:";'<>?,./\\ ]/, {
       error: "At least one special character",
     }),
 });

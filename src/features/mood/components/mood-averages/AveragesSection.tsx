@@ -14,19 +14,11 @@ export function AveragesSection({ averages, className }: Props) {
         className,
       )}
     >
-      <AverageCard
-        type="mood"
-        data={averages.mood}
-        title="Average Mood"
-        emptyStateTitle="Keep tracking!"
-        emptyStateText="Log 5 check-ins to see your average mood."
-      />
+      <AverageCard type="mood" data={averages.mood} title="Average Mood" />
       <AverageCard
         type="sleepHours"
         data={averages.sleepHours}
         title="Average Sleep"
-        emptyStateTitle="Not enough data yet!"
-        emptyStateText="Track 5 nights to view average sleep."
       />
     </section>
   );

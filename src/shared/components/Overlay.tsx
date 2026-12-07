@@ -1,12 +1,12 @@
 import { useClickOutsideDetector } from "@/shared/hooks/use-click-outside-detector";
 import { useInertBackground } from "@/shared/hooks/use-inert-background";
-import { useKeyDown } from "@/shared/hooks/use-key-press";
+import { useKeyDown } from "@/shared/hooks/use-key-down";
 import { useRemoveVerticalScrolling } from "@/shared/hooks/use-remove-vertical-scrolling";
 import { cn } from "@/shared/utils/cn";
 import type React from "react";
 import { useId, useRef } from "react";
 
-interface Props extends React.ComponentPropsWithRef<"div"> {
+export interface OverlayProps extends React.ComponentPropsWithRef<"div"> {
   isVisible: boolean;
   onVisibilityChange: (isVisible: boolean) => void;
 }
@@ -16,7 +16,7 @@ export function Overlay({
   isVisible,
   onVisibilityChange,
   className,
-}: Props) {
+}: OverlayProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const updateOverlayId = useId();
@@ -34,7 +34,9 @@ export function Overlay({
   useKeyDown({
     key: "Escape",
     onKeyDown: () => {
-      onVisibilityChange(false);
+      if (isVisible) {
+        onVisibilityChange(false);
+      }
     },
   });
 
@@ -50,7 +52,12 @@ export function Overlay({
 
   return (
     isVisible && (
-      <div id={updateOverlayId}>
+      <div
+        data-testid="overlay-backdrop"
+        id={updateOverlayId}
+        role="dialog"
+        aria-modal="true"
+      >
         <div className="fixed inset-0 z-10 min-h-screen w-full bg-neutral-900/70"></div>
         <div
           ref={ref}

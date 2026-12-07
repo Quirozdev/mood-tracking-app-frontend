@@ -16,17 +16,17 @@ export function useRemoveVerticalScrolling({
 
     const root = document.documentElement;
 
-    const classessToAdd = [
+    const classesToAdd = [
       "overflow-y-hidden",
       "scrollbar-gutter-stable",
       ...additionalClasses.split(" ").filter(Boolean),
     ];
 
-    const classesToRemove = classessToAdd.filter(
+    const classesToRemove = classesToAdd.filter(
       (className) => !root.classList.contains(className),
     );
 
-    root.classList.add(...classessToAdd);
+    root.classList.add(...classesToAdd);
 
     return () => {
       root.classList.remove(...classesToRemove);

@@ -10,8 +10,6 @@ import { SleepIcon } from "@/shared/icons/SleepIcon";
 
 type Props = {
   title: string;
-  emptyStateTitle: string;
-  emptyStateText: string;
 } & (
   | {
       type: "mood";
@@ -74,7 +72,7 @@ export function AverageCard({ ...props }: Props) {
         } else {
           return {
             component: <SameTrendArrow fill="var(--color-neutral-0)" />,
-            text: `Same as the previous ${props.data.last.days} check-ins`,
+            text: `Same as the previous ${props.data.previous.days} check-ins`,
           };
         }
       }
@@ -145,7 +143,7 @@ export function AverageCard({ ...props }: Props) {
           </div>
           <img
             src={BgPatternAverages}
-            alt="Background averages pattern"
+            alt=""
             className="absolute top-0 -right-40"
           />
         </div>

@@ -1,6 +1,6 @@
 import { useGetMe } from "@/features/auth/hooks/use-get-me";
 import { Navigate, Outlet } from "react-router";
-import { AppHeader } from "@/shared/widgets/AppHeader";
+import { AppHeader } from "@/shared/components/AppHeader";
 import { FullScreenLoading } from "@/shared/components/FullScreenLoading";
 
 export default function AppLayout() {

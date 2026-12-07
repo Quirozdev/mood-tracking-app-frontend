@@ -4,13 +4,13 @@ import { TrendYAxisElement } from "@/features/mood/components/mood-trends/TrendY
 import type { GetMoodEntriesResponse } from "@/features/mood/model/mood.types";
 import {
   formatDateToIsoStringWithoutTime,
-  getNextDaysInIsoStringFromNow,
-  getPreviousDaysInIsoStringFromNow,
+  getNextDatesInIsoString,
+  getPreviousDatesInIsoString,
   subtractDaysFromDate,
 } from "@/shared/lib/dates";
 import { useEffect, useRef, useState } from "react";
 
-interface Props {
+export interface MoodTrendsChartProps {
   moodEntries: GetMoodEntriesResponse[];
   minimumBarsToShowBeforePreviousDay?: number;
   minimumBarsToShowBeforeAfterLastDay?: number;
@@ -20,7 +20,7 @@ export function MoodTrendsChart({
   moodEntries,
   minimumBarsToShowBeforePreviousDay = 0,
   minimumBarsToShowBeforeAfterLastDay = 16,
-}: Props) {
+}: MoodTrendsChartProps) {
   const yFirstAxisElementRef = useRef<HTMLDivElement>(null);
   const ySecondAxisElementRef = useRef<HTMLDivElement>(null);
 
@@ -38,12 +38,12 @@ export function MoodTrendsChart({
         ? moodEntries[moodEntries.length - 1].day
         : formatDateToIsoStringWithoutTime(subtractDaysFromDate(new Date(), 1));
 
-    const previousDays = getPreviousDaysInIsoStringFromNow(
+    const previousDays = getPreviousDatesInIsoString(
       previousDay,
       minimumBarsToShowBeforePreviousDay,
     ).reverse();
 
-    const nextDays = getNextDaysInIsoStringFromNow(
+    const nextDays = getNextDatesInIsoString(
       nextDay,
       minimumBarsToShowBeforeAfterLastDay - moodEntries.length,
     );
