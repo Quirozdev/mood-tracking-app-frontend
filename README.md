@@ -1,133 +1,200 @@
-# Frontend Mentor - Mood tracking app
+# Frontend Mentor - Mood Tracking App
 
-![Design preview for the Mood tracking app coding challenge](./preview.jpg)
+A responsive mood-tracking application built as a full-stack solution to the [Mood Tracking App challenge](https://www.frontendmentor.io/challenges/mood-tracking-app-E2XeKhDF0B) on Frontend Mentor. The frontend is built with React and TypeScript and connects to a separate NestJS REST API.
 
-## Welcome! 👋
+**[Live Demo](https://quirozdev.github.io/mood-tracking-app-frontend/)** · **[Source Code](https://github.com/Quirozdev/mood-tracking-app-frontend)** · **[Backend API](https://github.com/Quirozdev/mood-tracking-app-backend)**
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+### Click the image below to see the youtube video.
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+[![Watch the project demo](./docs/screenshots/preview.webp)](https://youtu.be/QCRKZ48ouRg)
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+## Table of Contents
 
-## The challenge
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+- [Overview](#overview)
+  - [Features](#features)
+  - [Responsive Design & Accessibility](#responsive-design--accessibility)
+- [Built With](#built-with)
+- [Development Practices](#development-practices)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Author](#author)
 
-Your challenge is to build out this mood tracking app and get it looking as close to the design as possible.
+## Getting Started
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+### Prerequisites
 
-We provide the data in a local `data.json` file, so you can use that to populate the content on first load. If you want to take it up a notch, feel free to build this as a full-stack application. If you're building full-stack, we've even added optional authentication designs so you can include user authentication.
+- [Node.js](https://nodejs.org/) 24 or later.
+- npm.
+- A running instance of the [Mood Tracking App backend](https://github.com/Quirozdev/mood-tracking-app-backend) for features that communicate with the API.
 
-Your users should be able to:
+### Installation
 
-- Log their mood, feelings, reflections, and sleep each day
-- See today's mood, feelings, reflection, and sleep, once logged
-- See a relevant mood quote based on today's mood (found in the `data.json` file)
-- See a graph showing the most recent eleven records to identify mood and sleep trends
-- Interact with each bar on the mood and sleep trends chart to see all information about that day
-- See their average mood and sleep from the past five check-ins and see how they compare with the previous five
-- Update their name or avatar through settings
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
-- **Bonus**: Save details to a database (build the project as a full-stack app)
-- **Bonus**: Create an account and log in (add user authentication to the full-stack app)
-- **Bonus**: Integrate with a third-party image-hosting service for the avatar upload
+**1. Clone the repository**
 
-### Want some support on the challenge?
+```bash
+git clone https://github.com/Quirozdev/mood-tracking-app-frontend.git
+cd mood-tracking-app-frontend
+```
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+**2. Install dependencies**
 
-## Where to find everything
+```bash
+npm ci
+```
 
-Your task is to build out the project to the Figma design file provided. You can download the design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+**3. Configure environment variables**
 
-The `data.json` file includes all the data you need to populate the UI. The `mood` and `sleepHours` properties have specific number value mappings to what the UI displays to help with the chart. Here they are:
+Create a local environment file from the example:
 
-**Mood**
+```bash
+cp .env.example .env
+```
 
-- **-2** → Very Sad
-- **-1** → Sad
-- **0** → Neutral
-- **1** → Happy
-- **2** → Very Happy
+Set the backend API URL and the local application URL in `.env`. The backend must be running and configured to allow requests from the frontend origin.
 
-**Sleep Hours**
+**4. Start the development server**
 
-- **1** → 0–2 hours
-- **3.5** → 3–4 hours
-- **5.5** → 5–6 hours
-- **7.5** → 7–8 hours
-- **9** → 9+ hours
+```bash
+npm run dev
+```
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized. Some are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+Open the URL printed by Vite. With the repository's current base path, the local application is served under `/mood-tracking-app-frontend/`.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Environment Variables
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+The repository includes an `.env.example` file with the variables used by the frontend.
 
-## Using AI coding assistants
+| Variable            | Description                                           | Local example                                      |
+| ------------------- | ----------------------------------------------------- | -------------------------------------------------- |
+| `VITE_BASE_URL`     | Frontend base URL used by the application.            | `http://localhost:5173/mood-tracking-app-frontend` |
+| `VITE_API_BASE_URL` | Backend API base URL, including the `/api/v1` prefix. | `http://localhost:3000/api/v1`                     |
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+## Overview
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+The application helps users record their daily mood and sleep, reflect on their experiences, and review patterns across previous check-ins. It extends the original Frontend Mentor challenge with account authentication, persistent data and avatar uploads through a dedicated backend.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+### Features
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+**Authentication and onboarding**
 
-## Building your project
+- Create an account and sign in.
+- Protect application routes from unauthenticated access.
+- Complete the onboarding flow before using the main application.
+- Maintain the authenticated session using access and refresh tokens supplied by the backend.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**Mood tracking**
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the design file to GitHub. With these premium challenges, please be sure not to share the design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- Record a daily mood, feelings, journal reflection and sleep duration.
+- Retrieve the current day's entry after it has been saved.
+- Update an existing entry for the same day.
+- View a mood-related quote based on the selected mood.
 
-## Deploying your project
+**Trends and insights**
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+- Review recent mood and sleep records in interactive charts.
+- Select chart bars to inspect the details recorded for a particular day.
+- Compare mood and sleep averages across the latest check-ins and the previous check-ins.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**Profile settings**
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+- Update the user's display name.
+- Upload and display a profile avatar.
 
-## Create a custom `README.md`
+### Responsive Design & Accessibility
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- Responsive layouts for desktop, tablet and mobile screen sizes.
+- Interactive chart elements and navigation controls.
+- Form validation with clear feedback.
+- Visible hover and focus states for interactive elements.
+- Semantic controls and accessible labels for form inputs.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+## Built With
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- [React](https://react.dev/) 19 — user interface.
+- [TypeScript](https://www.typescriptlang.org/) — static typing.
+- [Vite](https://vite.dev/) — development server and production bundler.
+- [React Router](https://reactrouter.com/) — client-side routing.
+- [TanStack Query](https://tanstack.com/query/latest) — server-state management and request caching.
+- [Zustand](https://zustand.docs.pmnd.rs/) — client-side state management.
+- [React Hook Form](https://react-hook-form.com/) and [Zod](https://zod.dev/) — form handling and schema validation.
+- [Axios](https://axios-http.com/) — HTTP client.
+- [Tailwind CSS](https://tailwindcss.com/) — utility-first styling.
+- [Material UI](https://mui.com/) and [Emotion](https://emotion.sh/) — UI components and styling.
+- [Motion](https://motion.dev/) — animations.
+- [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/) — unit and component testing.
+- [Playwright](https://playwright.dev/) — browser end-to-end testing.
+- [ESLint](https://eslint.org/) — code-quality checks.
 
-## Submitting your solution
+## Development Practices
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- Feature-oriented organization, keeping feature-specific components, hooks and API logic together.
+- Shared components and utilities for functionality reused across features.
+- Separation of server state and client-side UI state.
+- Schema-based form validation.
+- Centralized HTTP client configuration and authentication handling.
+- TypeScript for application code and test utilities.
+- Separate unit/component tests and browser-level tests.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+A simplified view of the source structure:
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+```text
+src/
+├── features/
+│   ├── auth/       # Registration, login, onboarding and session flows
+│   ├── mood/       # Mood entries, summaries, trends and charts
+│   └── user/       # Profile and avatar functionality
+├── shared/         # Reusable components, hooks and utilities
+└── ...             # Application setup, routing and global styles
 
-## Sharing your solution
+tests/              # Playwright browser tests
+```
 
-There are multiple places you can share your solution:
+## Testing
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Unit and Component Tests
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+Run the Vitest suite:
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+```bash
+# Run tests once
+npm test
 
-## Got feedback for us?
+# Run tests in watch mode
+npm run test:watch
+```
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### Browser End-to-End Tests
 
-**Have fun building!** 🚀
+Playwright starts the Vite development server through `playwright.config.ts`. It does not start the NestJS backend, so start the backend separately and make sure `VITE_API_BASE_URL` points to it. The backend must allow the frontend development origin through CORS.
+
+```bash
+# Run browser tests
+npm run test:e2e
+
+# Open Playwright UI mode
+npm run test:e2e:ui
+
+# Run tests with a visible browser
+npm run test:e2e:headed
+
+# Open the latest HTML report
+npm run test:e2e:report
+```
+
+### Linting and Build
+
+```bash
+# Run ESLint
+npm run lint
+
+# Type-check and create a production build
+npm run build
+```
+
+## Author
+
+- GitHub — [@Quirozdev](https://github.com/Quirozdev)
