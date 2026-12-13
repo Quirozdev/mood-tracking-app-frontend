@@ -17,6 +17,10 @@ jobs:
     name: Test and build
     runs-on: ubuntu-latest
 
+    env:
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+      VITE_BASE_URL: ${{ vars.VITE_BASE_URL }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -43,9 +47,6 @@ jobs:
         run: npm run test:e2e
 
       - name: Build application
-        env:
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-          VITE_BASE_URL: ${{ vars.VITE_BASE_URL }}
         run: |
           npm run build
           cp dist/index.html dist/404.html
