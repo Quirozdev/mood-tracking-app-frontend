@@ -79,11 +79,15 @@ export function LogMoodForm({ initialValues, onClose }: Props) {
       showToast("success", "Mood logged!");
 
       queryClient.invalidateQueries({
+        queryKey: ["mood-entries"],
+      });
+
+      queryClient.invalidateQueries({
         queryKey: ["mood-entries", data.day],
       });
 
       queryClient.invalidateQueries({
-        queryKey: ["mood-entries"],
+        queryKey: ["mood-averages"],
       });
 
       onClose();
