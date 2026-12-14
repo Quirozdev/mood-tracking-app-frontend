@@ -10,6 +10,7 @@ export function Button({ children, className, isLoading, ...props }: Props) {
 
   return (
     <button
+      aria-busy={isLoading}
       className={clsx(
         className,
         "flex justify-center text-center not-disabled:cursor-pointer focus:shadow-[0px_0px_0px_3px_var(--color-neutral-0),0px_0px_0px_5px_var(--color-blue-600)] disabled:bg-blue-200",
