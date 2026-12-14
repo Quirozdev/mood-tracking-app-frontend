@@ -46,6 +46,7 @@ export function MoodCalendar({ onPick }: Props) {
           loading={isLoading}
           renderLoading={() => <DayCalendarSkeleton />}
           slots={{ day: HighlightedMoodDay }}
+          disableFuture={true}
           onMonthChange={(month) => {
             const { startOfMonth: from, endOfMonth: to } =
               getStartAndEndDateOfDateMonth(
